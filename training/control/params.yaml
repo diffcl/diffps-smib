@@ -1,0 +1,33 @@
+datadir: './data'
+
+data: 'data_Pm03.pt'
+
+t_init: 0.
+t_final: 20.
+ 
+P_m: 0.3
+E: 1
+V_inf: 1
+X: 2
+D: 0.1
+M: 0.2
+
+delta0: 0.1
+omega0: 0.1
+
+noise: 0.0
+n_point: 1000
+split: 0.5
+n_colloc: 1000
+n_data: 1000
+
+seed: 42
+lr: 1e-3
+epoch_n: 2000
+batch_size: 100
+batch_mstep: 10
+lambda_reg: 0.0
+epoch_p: 200000
+lambda_data: 0.1
+lambda_ic: 2.0
+lambda_grad: 0.1

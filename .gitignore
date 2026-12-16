@@ -1,2 +1,9 @@
 __pycache__/
 out/
+*.egg-info/
+training/identification/results/
+training/identification/logs/
+training/control/results/
+training/control/units.txt
+model/
+figure/

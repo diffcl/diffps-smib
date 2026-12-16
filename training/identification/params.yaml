@@ -1,0 +1,35 @@
+datadir: './data'
+
+data: 'mult_r1.pt'
+
+t_init: 0.
+t_final: 20.
+
+delta0: 0.1
+omega0: 0.1
+ 
+P_m: 0.5
+E: 5
+V_inf: 1
+X: 5
+D: 0.01
+M: 0.1
+ 
+noise: 0.05
+n_point: 1000
+split: 0.5
+n_colloc: 1000
+n_data: 1000
+
+seed: 42
+lr: 1e-3
+epoch_n: 4000
+batch_size: 100
+batch_mstep: 60
+epoch_p: 20000
+lambda_data: 0.1
+lambda_ic: 2.0
+lambda_grad: 0.1
+lambda_reg: 0.0
+
+

@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "diffps"
+version = "0.1.0"
+description = "Training and evaluation code for the SMIB identification and LQR control study"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["torch", "torchdiffeq", "numpy", "scipy", "PyYAML", "matplotlib"]
+
+[tool.setuptools]
+packages = ["diffps"]
