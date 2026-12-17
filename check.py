@@ -104,6 +104,6 @@ if __name__ == '__main__':
     print(f'Table 5: {len(check_r01_cases())} DP rows, including the drive at 70 degrees, recomputed from stored Jacobians (gain, linear cost, simulated e_c)')
     print(f'Fig. 3 traces: max difference {check_dp_traces():.1e} from results/lqr_dp_traces.npz')
     print('Figs. 3-5 files identical to reference/: ' + ', '.join(check_figure()))
-    print('Tables 2-7 files identical to reference/: ' + ', '.join(check_tables()))
+    print('Tables 2-7 and 9 files identical to reference/: ' + ', '.join(check_tables()))
     print('PASS')
     sys.exit(0)

@@ -10,7 +10,7 @@ largest `e_c` at `P_m = 0.5`. The lower panels show the absolute difference from
 under `K*`. Shading marks the disturbance, and the dotted vertical line marks the control start.
 
 This repository contains the data, the training and evaluation code, and the per-run results that
-reproduce the computed figures and tables in the main text and Appendix B of the following article.
+reproduce the computed figures and tables in the main text and Appendices B and D of the following article.
 
 *Physical Structure and Noisy Initial States in Learned Dynamics for Identification and LQR Control:
 An SMIB Case Study* (S. Kang, S. Kim, S. Yun), IEEE Access (submitted)
@@ -43,9 +43,12 @@ Each command writes its article item to `out/` from the files in `results/`.
 | Fig. 5 | `python make_fig5.py` | `restart_weight_cases.csv` |
 | Table 6 | `python make_tables.py` | `restart_weight_cases.csv` |
 | Table 7 | `python make_tables.py` | `restart_r01_cases.csv`, `procedure_r01_cases.csv` |
+| Table 9 | `python make_tables.py` | `actuator_cases.csv` |
 
 `make_tables.py` writes the table rows in LaTeX (`\xb` is the bold state `x`).
 `make_fig3.py --simulate` first re-simulates the traces from the DP estimates.
+`actuator_cases.csv` gives `eps_K` of the 160 noisy NODE runs of Step 3 with the first-order actuator
+(`ratio` is `rho` in Appendix D).
 `python check.py` recomputes the stored results, compares all items with `reference/` and prints PASS.
 
 ## Training and evaluation
@@ -98,6 +101,15 @@ while read p d s k; do for a in B E Aprime; do
   python evaluate.py --folder results/restart/K1000/$key
   python metrics.py --folder results/restart/K1000/$key
 done; done < units.txt
+```
+
+### Step 5. First-order actuator (Table 9)
+
+```bash
+cd training/control
+for key in $(ls results/node | grep _s0.05_); do
+  python actuator.py --folder results/restart/K1000/$key
+done
 ```
 
 ## License

@@ -155,7 +155,44 @@ def table7():
     return lines
 
 
-TABLES = {2: table2, 3: table3, 4: table4, 5: table5, 6: table6, 7: table7}
+def num(x):
+    d = 0 if abs(x) >= 100 else 1 if abs(x) >= 10 else 2
+    return f'{x:.{d}f}'
+
+
+def table9():
+    rows = read_csv('actuator_cases.csv')
+    contrasts = [('MS, S$-$U', ('node', 'A'), ('structured', 'A')), ('ES, S$-$U', ('node', 'C'), ('structured', 'C')),
+                 ('U, ES$-$MS', ('node', 'A'), ('node', 'C')), ('S, ES$-$MS', ('structured', 'A'), ('structured', 'C'))]
+    lines = []
+    for R in ['0.1', '1000']:
+        if lines:
+            lines.append(r'\midrule')
+        for i, (label, left, right) in enumerate(contrasts):
+            cells = []
+            for plant in ['primary', 'light']:
+                state0 = None
+                for ratio in ['0', '0.02', '0.1']:
+                    eps = {side: {(r['draw'], r['seed']): float(r['eps_K']) for r in rows
+                                  if r['plant'] == plant and r['ratio'] == ratio and r['R'] == R
+                                  and (r['model'], r['procedure']) == side} for side in (left, right)}
+                    units = sorted(eps[left], key=lambda k: (int(k[0]), int(k[1])))
+                    draws = sorted({int(k[0]) for k in units})
+                    med = [float(np.median([100 * (eps[right][k] - eps[left][k]) for k in units if int(k[0]) == d]))
+                           for d in draws]
+                    mean = float(np.mean(med))
+                    half = float(stats.t.ppf(0.975, len(med) - 1) * np.std(med, ddof=1) / np.sqrt(len(med)))
+                    lo, hi = mean - half, mean + half
+                    state = 'lower' if hi < 0 else 'higher' if lo > 0 else 'includes_0'
+                    if ratio == '0':
+                        state0 = state
+                    cell = f'$[{num(lo)},{num(hi)}]$'
+                    cells.append(f'{{\\boldmath {cell}}}' if state0 != 'includes_0' and state == state0 else cell)
+            lines.append(' & '.join([R if i == 0 else '', label] + cells) + r' \\')
+    return lines
+
+
+TABLES = {2: table2, 3: table3, 4: table4, 5: table5, 6: table6, 7: table7, 9: table9}
 
 
 def write(output):
